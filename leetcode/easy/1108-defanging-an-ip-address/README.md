@@ -37,9 +37,9 @@ Output: "255[.]100[.]50[.]0"
 ## Solution
 
 **Language:** Python  
-**Runtime:** 26 ms  
-**Memory:** 12.2 MB  
-**Submitted:** 2026-11-28T17:11:14.752Z  
+**Runtime:** 21 ms (beats 11.01%)  
+**Memory:** 12.1 MB (beats 70.59%)  
+**Submitted:** 2026-11-28T17:11:19.480Z  
 
 ```py
 class Solution(object):
