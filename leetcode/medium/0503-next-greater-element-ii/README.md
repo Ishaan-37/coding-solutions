@@ -11,7 +11,7 @@ The  **next greater number**  of a number `x` is the first greater number to its
  
 
 Original
-Python
+Python3
  **Example 1:** 
 
 ```
@@ -41,22 +41,22 @@ Output: [2,3,4,-1,4]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 6667 ms (beats 6.80%)  
-**Memory:** 14.2 MB (beats 49.20%)  
-**Submitted:** 2026-11-28T12:25:38.835Z  
+**Runtime:** 1268 ms (beats 6.44%)  
+**Memory:** 20.9 MB (beats 79.28%)  
+**Submitted:** 2026-11-28T12:35:44.408Z  
 
 ```py
-class Solution(object):
-    def nextGreaterElements(self, nums):
-        n = len(nums)
-        ans = []
+class Solution:
+    def nextGreaterElements(self, nums: list[int]) -> list[int]:
+        n=len(nums)
+        nums=nums+nums
+        ans = [-1]*n
+
         for i in range(n):
-            found = -1
-            for j in range(i+1, i+n):
-                if nums[i] < nums[j % n]:
-                    found = nums[j % n]
+            for j in range (i+1,2*n):
+                if nums[j]>nums[i]:
+                    ans[i]=nums[j]
                     break
-            ans.append(found)
         return ans
 ```
 
