@@ -1,12 +1,12 @@
-class Solution(object):
-    def nextGreaterElements(self, nums):
-        n = len(nums)
-        ans = []
+class Solution:
+    def nextGreaterElements(self, nums: list[int]) -> list[int]:
+        n=len(nums)
+        nums=nums+nums
+        ans = [-1]*n
+
         for i in range(n):
-            found = -1
-            for j in range(i+1, i+n):
-                if nums[i] < nums[j % n]:
-                    found = nums[j % n]
+            for j in range (i+1,2*n):
+                if nums[j]>nums[i]:
+                    ans[i]=nums[j]
                     break
-            ans.append(found)
         return ans
