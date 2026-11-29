@@ -10,6 +10,8 @@ The majority element is the element that appears more than `⌊n / 2⌋` times. 
 
  
 
+Original
+Python
  **Example 1:** 
 
 ```
@@ -42,15 +44,17 @@ Output: 2
 ## Solution
 
 **Language:** Python  
-**Runtime:** 11 ms (beats 62.44%)  
-**Memory:** 13.5 MB (beats 75.20%)  
-**Submitted:** 2026-10-12T17:01:36.424Z  
+**Runtime:** 37 ms (beats 12.23%)  
+**Memory:** 13.4 MB (beats 64.49%)  
+**Submitted:** 2026-11-29T12:11:25.220Z  
 
 ```py
 class Solution(object):
     def majorityElement(self, nums):
-        return max(set(nums), key=nums.count)
-        
+        n = len(nums)
+        from collections import Counter
+        count = Counter(nums)
+        return max(count, key=count.get)
 ```
 
 ---
