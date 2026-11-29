@@ -10,6 +10,8 @@ Given an integer `n`, return `true`  *if*  `n`  *is an  **ugly number***.
 
  
 
+Original
+Python
  **Example 1:** 
 
 ```
@@ -46,18 +48,21 @@ Explanation: 14 is not ugly since it includes the prime factor 7.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 3 ms (beats 15.33%)  
-**Memory:** 12.4 MB (beats 17.45%)  
-**Submitted:** 2026-09-23T04:53:24.449Z  
+**Runtime:** 3 ms (beats 13.31%)  
+**Memory:** 12.3 MB (beats 41.57%)  
+**Submitted:** 2026-11-29T10:32:34.569Z  
 
 ```py
-class Solution:
+class Solution(object):
     def isUgly(self, n):
         if n <= 0:
             return False
-        for factor in [2, 3, 5]:
-            while n % factor == 0:
-                n //= factor
+        while n % 2 == 0:
+            n = n // 2
+        while n % 3 == 0:
+            n = n // 3
+        while n % 5 == 0:
+            n = n // 5
         return n == 1
 ```
 
