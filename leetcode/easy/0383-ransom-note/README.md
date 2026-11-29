@@ -43,15 +43,20 @@ Input:ransomNote = "aa"magazine = "aab"Output: true
 ## Solution
 
 **Language:** Python  
-**Runtime:** 65 ms (beats 23.22%)  
-**Memory:** 12.4 MB (beats 60.08%)  
-**Submitted:** 2026-11-29T05:35:59.138Z  
+**Runtime:** 77 ms (beats 17.80%)  
+**Memory:** 12.3 MB (beats 90.81%)  
+**Submitted:** 2026-11-29T05:34:43.656Z  
 
 ```py
 class Solution(object):
     def canConstruct(self, ransomNote, magazine):
         from collections import Counter
-        return not (Counter(ransomNote) - Counter(magazine))
+        a = Counter(ransomNote)
+        b = Counter(magazine)
+        for ch in a:
+            if a[ch] > b[ch]:      
+                return False
+        return True
 ```
 
 ---
