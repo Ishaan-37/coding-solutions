@@ -40,8 +40,8 @@ Explanation: "leeto" did not occur in "leetcode", so we return -1.
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.5 MB (beats 29.83%)  
-**Submitted:** 2026-11-28T18:36:49.086Z  
+**Memory:** 12.4 MB (beats 28.96%)  
+**Submitted:** 2026-11-29T08:59:37.694Z  
 
 ```py
 class Solution(object):
