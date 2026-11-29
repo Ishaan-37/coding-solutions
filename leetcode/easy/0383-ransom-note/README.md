@@ -43,15 +43,20 @@ Input:ransomNote = "aa"magazine = "aab"Output: true
 ## Solution
 
 **Language:** Python  
-**Runtime:** 76 ms (beats 18.90%)  
-**Memory:** 12.3 MB (beats 90.81%)  
-**Submitted:** 2026-11-29T05:34:16.453Z  
+**Runtime:** 0 ms  
+**Memory:** 12.1 MB  
+**Submitted:** 2026-11-29T05:34:34.345Z  
 
 ```py
 class Solution(object):
     def canConstruct(self, ransomNote, magazine):
         from collections import Counter
-        return not (Counter(ransomNote) - Counter(magazine))
+        a = Counter(ransomNote)
+        b = Counter(magazine)
+        for ch in a:
+            if a[ch] > b[ch]:        # <-- ch[a] ki jagah a[ch], aur ch[b] ki jagah b[ch]
+                return False
+        return True
 ```
 
 ---
