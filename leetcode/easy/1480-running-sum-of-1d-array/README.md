@@ -46,20 +46,26 @@ Output: [3,4,6,16,17]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 2 ms (beats 10.63%)  
-**Memory:** 13.2 MB (beats 16.96%)  
-**Submitted:** 2026-11-29T11:31:10.844Z  
+**Runtime:** 1 ms (beats 24.13%)  
+**Memory:** 12.4 MB (beats 39.67%)  
+**Submitted:** 2026-11-30T09:21:33.281Z  
 
 ```py
 class Solution(object):
     def runningSum(self, nums):
-        def solve(i):
+        '''def solve(i):
             if i == 0:
                 return
             solve(i - 1)
             nums [i] = nums[i] + nums[i -1]
         solve(len(nums) - 1)
-        return nums
+        return nums'''
+        ans = []
+        sum = 0 
+        for i in range(len(nums)):
+            ans.append(nums[i] + sum)
+            sum += nums[i]
+        return ans
 ```
 
 ---
