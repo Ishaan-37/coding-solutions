@@ -40,15 +40,15 @@ Output: 1
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 12.3 MB  
-**Submitted:** 2026-12-01T12:22:00.717Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 12.1 MB (beats 84.34%)  
+**Submitted:** 2026-12-01T12:25:04.844Z  
 
 ```py
 class Solution(object):
     def countSegments(self, s):
         ans = s.split()
-        return s[::-1]
+        return len(ans)
 ```
 
 ---
