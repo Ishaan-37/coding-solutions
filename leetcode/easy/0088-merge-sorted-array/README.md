@@ -12,6 +12,8 @@ The final sorted array should not be returned by the function, but instead be  *
 
  
 
+Original
+Python
  **Example 1:** 
 
 ```
@@ -60,16 +62,15 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.4 MB (beats 22.63%)  
-**Submitted:** 2026-10-03T15:05:14.744Z  
+**Runtime:** 1 ms (beats 14.95%)  
+**Memory:** 12.1 MB (beats 85.50%)  
+**Submitted:** 2026-12-01T08:24:13.211Z  
 
 ```py
 class Solution(object):
     def merge(self, nums1, m, nums2, n):
-        ans = nums1[:m] + nums2[:n]
-        ans.sort()
-        nums1[:] = ans
+        ans = nums1[0:m] + nums2[0:n] 
+        nums1 [:] = sorted(ans)
 ```
 
 ---
