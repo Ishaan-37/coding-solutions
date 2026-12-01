@@ -53,9 +53,9 @@ The diagonal "[1, 2]" has different elements.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 2 ms (beats 55.56%)  
+**Runtime:** 1 ms (beats 75.56%)  
 **Memory:** 12.2 MB (beats 38.89%)  
-**Submitted:** 2026-12-01T09:13:57.071Z  
+**Submitted:** 2026-12-01T09:14:09.799Z  
 
 ```py
 class Solution(object):
@@ -64,7 +64,7 @@ class Solution(object):
         col = len(matrix[0])
         for i in range(row-1):
             for j in range(col-1):
-                ans = matrix[i][j]
+                ans = (matrix[i][j])
                 if ans != matrix[i+1][j+1]:
                     return False
         return True
