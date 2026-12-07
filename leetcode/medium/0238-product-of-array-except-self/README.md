@@ -45,22 +45,34 @@ Output: [0,0,9,0,0]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 32 ms (beats 59.87%)  
-**Memory:** 20 MB (beats 81.49%)  
-**Submitted:** 2026-12-07T11:20:50.078Z  
+**Runtime:** 26 ms (beats 97.05%)  
+**Memory:** 20.2 MB (beats 50.16%)  
+**Submitted:** 2026-12-07T19:01:38.879Z  
 
 ```py
+
+'''
+class Solution(object):
+    def productExceptSelf(self, nums):
+        ans = []
+        from itertools import combinations
+        from functools import reduce
+        from operator import mul
+        for c in combinations(nums, len(nums)-1):
+            prod = reduce(mul, c, 1)
+            ans.append(prod)
+        return ans[:: -1]
+        '''
 class Solution(object):
     def productExceptSelf(self, nums):
         n = len(nums)
         ans = [1] * n
-        
         prefix = 1
         for i in range(n):
             ans[i] = prefix
-            prefix *= nums[i]           
+            prefix *= nums[i]
         suffix = 1
-        for i in range(n - 1, -1, -1):
+        for i in range(n-1, -1, -1):
             ans[i] *= suffix
             suffix *= nums[i]
         return ans
