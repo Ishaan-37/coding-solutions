@@ -1,42 +1,12 @@
-class Solution:
+class Solution(object):
     def sortColors(self, nums):
-
-        # Pointer for placing 0s
-        low = 0
-
-        # Current element being checked
-        mid = 0
-
-        # Pointer for placing 2s
-        high = len(nums) - 1
-
-        # Traverse until all elements are processed
-        while mid <= high:
-
-            # If current element is 0
-            if nums[mid] == 0:
-
-                # Swap with low pointer
-                nums[low], nums[mid] = nums[mid], nums[low]
-
-                # Move both pointers forward
-                low += 1
-                mid += 1
-
-            # If current element is 1
-            elif nums[mid] == 1:
-
-                # Already in correct position
-                mid += 1
-
-            # If current element is 2
+        zeros = nums.count(0)
+        ones = nums.count(1)
+        twos = nums.count(2)
+        for i in range(len(nums)):
+            if i < zeros:
+                nums[i] = 0
+            elif i < zeros + ones:
+                nums[i] = 1
             else:
-
-                # Swap with high pointer
-                nums[mid], nums[high] = nums[high], nums[mid]
-
-                # Move high pointer backward
-                high -= 1
-
-                # Do NOT increment mid
-                # The swapped element needs to be checked
+                nums[i] = 2
