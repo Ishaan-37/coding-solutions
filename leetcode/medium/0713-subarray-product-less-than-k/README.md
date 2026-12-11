@@ -42,21 +42,24 @@ Output: 0
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 12.1 MB  
-**Submitted:** 2026-12-06T09:44:00.348Z  
+**Runtime:** 34 ms (beats 56.82%)  
+**Memory:** 13.4 MB (beats 96.94%)  
+**Submitted:** 2026-12-11T11:44:50.301Z  
 
 ```py
 class Solution(object):
     def numSubarrayProductLessThanK(self, nums, k):
-        n = len(nums)
+        if k <= 1:
+            return 0
+        left = 0
+        product = 1
         count = 0
-        for i in range(n):
-            product = 1
-            for j in range(i, n):
-                product *= nums[j]
-                if product < k:
-                    count += 1
+        for right in range(len(nums)):
+            product *= nums[right]
+            while product >= k:
+                product //= nums[left]
+                left += 1
+            count += right - left + 1
         return count
 ```
 
