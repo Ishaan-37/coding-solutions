@@ -12,6 +12,8 @@ Your task is to solve it in `O(log(n))` time complexity.
 
  
 
+Original
+Python3
  **Example 1:** 
 
  **Input:**  arr = [0,1,0]
@@ -41,16 +43,14 @@ Your task is to solve it in `O(log(n))` time complexity.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 15 ms (beats 9.64%)  
-**Memory:** 21.3 MB (beats 94.87%)  
-**Submitted:** 2026-09-13T13:08:45.869Z  
+**Runtime:** 5 ms (beats 16.37%)  
+**Memory:** 31.4 MB (beats 20.69%)  
+**Submitted:** 2026-12-11T13:22:57.553Z  
 
 ```py
-class Solution(object):
-    def peakIndexInMountainArray(self, arr):
-        n = len(arr)
-        for i in range(n):
-            return arr.index(max(arr))
+class Solution:
+    def peakIndexInMountainArray(self, arr: list[int]) -> int:
+        return arr.index(max(arr))
 ```
 
 ---
