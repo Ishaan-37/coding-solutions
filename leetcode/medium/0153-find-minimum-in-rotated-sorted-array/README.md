@@ -17,6 +17,8 @@ You must write an algorithm that runs in `O(log n) time`.
 
  
 
+Original
+Python
  **Example 1:** 
 
 ```
@@ -58,16 +60,14 @@ Explanation: The original array was [11,13,15,17] and it was rotated 4 times.
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.6 MB (beats 35.82%)  
-**Submitted:** 2026-09-13T13:53:32.390Z  
+**Memory:** 11.7 MB (beats 99.97%)  
+**Submitted:** 2026-12-11T06:54:59.191Z  
 
 ```py
 class Solution(object):
     def findMin(self, nums):
-        n = len(nums)
-        nums.sort()
-        for i in range(n):
-            return nums[i]
+       nums.sort() 
+       return nums[0]
 ```
 
 ---
