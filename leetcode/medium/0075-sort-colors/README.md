@@ -4,29 +4,35 @@
 
 ## Problem
 
-Given an array `nums` with `n` objects colored red, white, or blue, sort them  **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
+You are given an array `nums` with `n` objects colored red, white, or blue, sort them  **in-place** so that objects of the same color are adjacent, with the colors in the order red, white, and blue.
 
-We will use the integers `0`, `1`, and `2` to represent the color red, white, and blue, respectively.
+We will use the integers 0, 1, and 2 to represent the color red, white, and blue, respectively.
 
 You must solve this problem without using the library's sort function.
 
  
 
+Original
+Python
  **Example 1:** 
 
-```
-Input: nums = [2,0,2,1,1,0]
-Output: [0,0,1,1,2,2]
+ **Input:**  nums = [2,0,2,1,1,0]
 
-```
+ **Output:**  [0,0,1,1,2,2]
+
+ **Explanation:** 
+
+The array has two 0s, two 1s, and two 2s. Sorting them in-place places all 0s first, then all 1s, then all 2s.
 
  **Example 2:** 
 
-```
-Input: nums = [2,0,1]
-Output: [0,1,2]
+ **Input:**  nums = [2,0,1]
 
-```
+ **Output:**  [0,1,2]
+
+ **Explanation:** 
+
+The array has one each of 0, 1, and 2, arranged in-place in the order 0, 1, 2.
 
  
 
@@ -44,52 +50,22 @@ Output: [0,1,2]
 
 **Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.3 MB (beats 54.76%)  
-**Submitted:** 2026-07-16T10:41:21.775Z  
+**Memory:** 12.2 MB (beats 25.02%)  
+**Submitted:** 2026-12-11T09:38:17.937Z  
 
 ```py
-class Solution:
+class Solution(object):
     def sortColors(self, nums):
-
-        # Pointer for placing 0s
-        low = 0
-
-        # Current element being checked
-        mid = 0
-
-        # Pointer for placing 2s
-        high = len(nums) - 1
-
-        # Traverse until all elements are processed
-        while mid <= high:
-
-            # If current element is 0
-            if nums[mid] == 0:
-
-                # Swap with low pointer
-                nums[low], nums[mid] = nums[mid], nums[low]
-
-                # Move both pointers forward
-                low += 1
-                mid += 1
-
-            # If current element is 1
-            elif nums[mid] == 1:
-
-                # Already in correct position
-                mid += 1
-
-            # If current element is 2
+        zeros = nums.count(0)
+        ones = nums.count(1)
+        twos = nums.count(2)
+        for i in range(len(nums)):
+            if i < zeros:
+                nums[i] = 0
+            elif i < zeros + ones:
+                nums[i] = 1
             else:
-
-                # Swap with high pointer
-                nums[mid], nums[high] = nums[high], nums[mid]
-
-                # Move high pointer backward
-                high -= 1
-
-                # Do NOT increment mid
-                # The swapped element needs to be checked
+                nums[i] = 2
 ```
 
 ---
