@@ -39,14 +39,24 @@ Python
 ## Solution
 
 **Language:** Python  
-**Runtime:** 29 ms (beats 31.75%)  
-**Memory:** 13.6 MB (beats 35.50%)  
-**Submitted:** 2026-12-11T05:49:23.614Z  
+**Runtime:** 16 ms (beats 41.50%)  
+**Memory:** 13.5 MB (beats 50.50%)  
+**Submitted:** 2026-12-11T05:52:51.085Z  
 
 ```py
 class Solution(object):
     def findClosestElements(self, arr, k, x):
-        return sorted(sorted(arr, key=lambda a: abs(a - x))[:k])
+        'return sorted(sorted(arr, key=lambda a: abs(a - x))[:k])'
+        left = 0
+        right = len(arr) - 1
+        while right - left + 1 > k:
+            left_dist = abs(arr[left] - x)
+            right_dist = abs(arr[right] - x)
+            if left_dist > right_dist:
+                left += 1
+            else:
+                right -= 1
+        return arr[left : right + 1]
 ```
 
 ---
