@@ -15,6 +15,8 @@ Note that `abs(x)` is defined as follows:
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -43,24 +45,16 @@ Explanation: The subarray [-5,1,-4] has absolute sum = abs(-5+1-4) = abs(-8) = 8
 ## Solution
 
 **Language:** Python  
-**Runtime:** 90 ms (beats 83.49%)  
-**Memory:** 20.3 MB (beats 24.88%)  
-**Submitted:** 2026-08-30T19:52:41.330Z  
+**Runtime:** 15 ms (beats 97.89%)  
+**Memory:** 30.3 MB (beats 58.27%)  
+**Submitted:** 2026-12-11T10:08:51.120Z  
 
 ```py
-class Solution(object):
-    def maxAbsoluteSum(self, nums):
-        max_sum = cur_max = 0
-        for n in nums:
-            cur_max = max(0, cur_max + n)
-            max_sum = max(max_sum, cur_max)
-        min_sum = cur_min = 0
-        for n in nums:
-            cur_min = min(0, cur_min + n)
-            min_sum = min(min_sum, cur_min)
-
-        return max(max_sum, abs(min_sum))  
-        
+class Solution:
+    def maxAbsoluteSum(self, nums: list[int]) -> int:
+        from itertools import accumulate
+        prefix = [0] + list(accumulate(nums))
+        return max(prefix) - min(prefix)
 ```
 
 ---
