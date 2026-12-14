@@ -46,9 +46,9 @@ All elements are distinct.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 78 ms (beats 73.97%)  
-**Memory:** 112.9 MB (beats 42.90%)  
-**Submitted:** 2026-12-14T13:03:35.223Z  
+**Runtime:** 104 ms (beats 12.65%)  
+**Memory:** 115 MB (beats 9.33%)  
+**Submitted:** 2026-12-14T13:02:04.904Z  
 
 ```cpp
 class Solution {
@@ -58,10 +58,11 @@ public:
        unordered_map<int, int> mpp;
        for(int i=0 ; i<n; i++){
         mpp[nums[i]]++;
+       } 
+       for(int i=0; i<n; i++){
         if(mpp[nums[i]] > 1){
             return true;
-        } 
-       
+        }
        }
        return false;
         
