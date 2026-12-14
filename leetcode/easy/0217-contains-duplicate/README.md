@@ -9,7 +9,7 @@ Given an integer array `nums`, return `true` if any value appears  **at least tw
  
 
 Original
-C++
+Python
  **Example 1:** 
 
  **Input:**  nums = [1,2,3,1]
@@ -45,29 +45,20 @@ All elements are distinct.
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 104 ms (beats 12.65%)  
-**Memory:** 115 MB (beats 9.33%)  
-**Submitted:** 2026-12-14T13:02:04.904Z  
+**Language:** Python  
+**Runtime:** 134 ms (beats 5.22%)  
+**Memory:** 28.8 MB (beats 7.22%)  
+**Submitted:** 2026-12-14T12:59:37.674Z  
 
-```cpp
-class Solution {
-public:
-    bool containsDuplicate(vector<int>& nums) {
-        int n= nums.size();
-       unordered_map<int, int> mpp;
-       for(int i=0 ; i<n; i++){
-        mpp[nums[i]]++;
-       } 
-       for(int i=0; i<n; i++){
-        if(mpp[nums[i]] > 1){
-            return true;
-        }
-       }
-       return false;
-        
-    }
-};
+```py
+class Solution(object):
+    def containsDuplicate(self, nums):
+        from collections import Counter 
+        ans = Counter(nums)
+        for i in ans:
+            if ans[i] > 1:
+                return True
+        return False
 ```
 
 ---
