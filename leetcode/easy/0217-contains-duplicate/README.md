@@ -46,9 +46,9 @@ All elements are distinct.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 138 ms (beats 5.22%)  
-**Memory:** 28.7 MB (beats 7.22%)  
-**Submitted:** 2026-12-14T12:59:08.905Z  
+**Runtime:** 131 ms (beats 5.22%)  
+**Memory:** 28.3 MB (beats 14.29%)  
+**Submitted:** 2026-12-14T12:59:28.696Z  
 
 ```py
 class Solution(object):
