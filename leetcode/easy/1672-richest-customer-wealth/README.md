@@ -56,9 +56,9 @@ Output: 17
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.1 MB (beats 77.53%)  
-**Submitted:** 2026-12-16T11:22:20.289Z  
+**Runtime:** 0 ms  
+**Memory:** 12.1 MB  
+**Submitted:** 2026-12-16T11:22:25.280Z  
 
 ```py
 class Solution(object):
