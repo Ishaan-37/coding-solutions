@@ -60,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Python  
-**Runtime:** 2 ms (beats 58.43%)  
-**Memory:** 12.9 MB (beats 69.88%)  
-**Submitted:** 2026-11-20T18:37:30.751Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 13 MB (beats 55.72%)  
+**Submitted:** 2026-12-22T15:02:37.123Z  
 
 ```py
 class Solution(object):
@@ -73,7 +73,7 @@ class Solution(object):
             difference = target - nums[i]
             if difference in ch:
                 return [ ch[difference], i ]
-            ch[nums[i]] = i
+            ch[nums[i]] =  i
 ```
 
 ---
