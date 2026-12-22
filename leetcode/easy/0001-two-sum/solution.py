@@ -6,4 +6,4 @@ class Solution(object):
             difference = target - nums[i]
             if difference in ch:
                 return [ ch[difference], i ]
-            ch[nums[i]] = i
+            ch[nums[i]] =  i
