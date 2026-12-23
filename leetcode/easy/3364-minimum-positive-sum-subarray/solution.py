@@ -1,22 +1,13 @@
 class Solution(object):
     def minimumSumSubarray(self, nums, l, r):
-        """
-        :type nums: List[int]
-        :type l: int
-        :type r: int
-        :rtype: int
-        """
         n = len(nums)
-        INF = float('inf')
-        min_sum = INF
-        
+        ans = float('inf')
         for i in range(n):
-            curr_sum = 0
-            for j in range(i, min(n, i + r)):
-                curr_sum += nums[j]
-                length = j - i + 1
-                if length >= l and curr_sum > 0:
-                    if curr_sum < min_sum:
-                        min_sum = curr_sum
-                        
-        return min_sum if min_sum != INF else -1
+            for j in range(l , r):
+                if i+j <= n:
+                    s = sum(nums[i : i+j])
+                    if s> 0:
+                        ans = min(ans, s)
+        if ans == float('inf'):
+            return -1
+        return ans
