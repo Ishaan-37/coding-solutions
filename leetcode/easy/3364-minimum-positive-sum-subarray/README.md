@@ -62,9 +62,9 @@ The subarray `[1, 2]` has a length of 2 and the minimum sum greater than 0. So, 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 12 MB  
-**Submitted:** 2026-12-23T15:00:57.614Z  
+**Runtime:** 89 ms (beats 13.08%)  
+**Memory:** 12.1 MB (beats 42.10%)  
+**Submitted:** 2026-12-23T15:01:02.914Z  
 
 ```py
 class Solution(object):
@@ -72,7 +72,7 @@ class Solution(object):
         n = len(nums)
         ans = float('inf')
         for i in range(n):
-            for j in range(l , r):
+            for j in range(l , r+1):
                 if i+j <= n:
                     s = sum(nums[i : i+j])
                     if s> 0:
