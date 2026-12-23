@@ -3,7 +3,7 @@ class Solution(object):
         n = len(nums)
         ans = float('inf')
         for i in range(n):
-            for j in range(l , r):
+            for j in range(l , r+1):
                 if i+j <= n:
                     s = sum(nums[i : i+j])
                     if s> 0:
