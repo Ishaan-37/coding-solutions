@@ -36,32 +36,28 @@ Output: [[1,2],[3,4]]
 
  **Constraints:** 
 
-- m == mat.length
-- n == mat[i].length
-- 1 <= m, n <= 100
-- -1000 <= mat[i][j] <= 1000
-- 1 <= r, c <= 300
+- `m == mat.length`
+- `n == mat[i].length`
+- `1 <= m, n <= 100`
+- `-1000 <= mat[i][j] <= 1000`
+- `1 <= r, c <= 300`
 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.7 MB (beats 88.39%)  
-**Submitted:** 2026-11-28T17:01:34.223Z  
+**Runtime:** 1 ms (beats 81.85%)  
+**Memory:** 12.6 MB (beats 82.99%)  
+**Submitted:** 2026-12-27T10:30:50.873Z  
 
 ```py
 class Solution(object):
     def matrixReshape(self, mat, r, c):
-        m = len(mat)
-        n = len(mat[0])
-        arr = sum(mat, [])
-        if len(arr) != r * c:
+        flat = [num for row in mat for num in row]
+        if len(flat) != r*c :
             return mat
         ans = []
-        for i in range(0, len(arr) , c):
-            row = arr[i:i+c]
-            ans.append(row)
-
+        for i in range(0 , len(flat) , c):
+            ans.append(flat[i: i+c])
         return ans
 ```
 
