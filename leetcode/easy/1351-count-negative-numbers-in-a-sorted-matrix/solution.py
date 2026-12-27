@@ -1,8 +1,8 @@
 class Solution(object):
     def countNegatives(self, grid):
         ans = []
-        for i in range(len(grid)):
-            for j in range(len(grid[i])):
-                if grid[i][j] < 0:
-                    ans.append(grid[i][j]) 
+        for row in grid:
+            for num in row:
+                if num < 0:
+                    ans.append(num)
         return len(ans)
