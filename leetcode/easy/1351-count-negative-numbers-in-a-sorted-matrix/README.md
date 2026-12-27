@@ -43,18 +43,18 @@ Output: 0
 ## Solution
 
 **Language:** Python  
-**Runtime:** 7 ms (beats 5.97%)  
-**Memory:** 13.1 MB (beats 48.58%)  
-**Submitted:** 2026-12-27T11:21:31.503Z  
+**Runtime:** 3 ms (beats 38.52%)  
+**Memory:** 13 MB (beats 74.06%)  
+**Submitted:** 2026-12-27T11:22:42.784Z  
 
 ```py
 class Solution(object):
     def countNegatives(self, grid):
         ans = []
-        for i in range(len(grid)):
-            for j in range(len(grid[i])):
-                if grid[i][j] < 0:
-                    ans.append(grid[i][j]) 
+        for row in grid:
+            for num in row:
+                if num < 0:
+                    ans.append(num)
         return len(ans)
 ```
 
