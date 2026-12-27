@@ -1,13 +1,9 @@
 class Solution(object):
     def matrixReshape(self, mat, r, c):
-        m = len(mat)
-        n = len(mat[0])
-        arr = sum(mat, [])
-        if len(arr) != r * c:
+        flat = [num for row in mat for num in row]
+        if len(flat) != r*c :
             return mat
         ans = []
-        for i in range(0, len(arr) , c):
-            row = arr[i:i+c]
-            ans.append(row)
-
+        for i in range(0 , len(flat) , c):
+            ans.append(flat[i: i+c])
         return ans
